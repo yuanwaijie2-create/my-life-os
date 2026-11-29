@@ -1,0 +1,9 @@
+{
+  "name": "My Life OS · 个人生活操作系统",
+  "short_name": "Life OS",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#fff8fb",
+  "theme_color": "#fff5fa",
+  "icons": []
+}

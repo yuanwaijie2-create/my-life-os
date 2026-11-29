@@ -1,0 +1,165 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#fff5fa">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="Life OS">
+<link rel="manifest" href="manifest.webmanifest">
+<title>My Life OS · 个人生活操作系统</title>
+<style>
+:root{--pink:#d88db4;--pink2:#f7e5ef;--ink:#463b43;--muted:#92838c;--bg:#fff8fb;--card:#fff;--line:#f0e5eb;--green:#6c9d83;--shadow:0 8px 28px rgba(120,75,100,.08)}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px -apple-system,BlinkMacSystemFont,"PingFang SC","Helvetica Neue",sans-serif;padding-bottom:calc(82px + env(safe-area-inset-bottom))}
+button,input,textarea,select{font:inherit}button{cursor:pointer;border:0}
+.app{max-width:760px;margin:auto;padding:env(safe-area-inset-top) 15px 20px}
+header{display:flex;align-items:center;justify-content:space-between;padding:17px 2px 12px}
+.brand{font-size:22px;font-weight:800;letter-spacing:.4px;color:#b96f98}.sub{font-size:11px;color:var(--muted);letter-spacing:1.4px;margin-top:3px}
+.date{font-size:12px;color:var(--muted);text-align:right}
+.hero{background:linear-gradient(135deg,#f8e8f1,#f4edf9 65%,#edf3fb);border-radius:22px;padding:19px;margin:8px 0 16px;box-shadow:var(--shadow)}
+.hero h1{font-size:21px;margin:0 0 6px}.hero p{margin:0;color:#786b74;font-size:13px;line-height:1.6}
+.mode-row{display:flex;gap:7px;margin-top:15px}.mode{padding:8px 11px;border-radius:999px;background:#ffffffb8;color:#786b74;font-size:12px}.mode.active{background:#bd7fa1;color:white}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:15px;margin:12px 0;box-shadow:var(--shadow)}
+.panel h2{font-size:16px;margin:0 0 12px}.section-head{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.small{font-size:12px;color:var(--muted)}.pill{font-size:11px;background:#f8edf3;color:#ad6f91;border-radius:999px;padding:5px 9px}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+.stat{background:#fff7fb;border-radius:13px;padding:12px}.stat b{display:block;font-size:20px;color:#b96f98}.stat span{font-size:11px;color:var(--muted)}
+label{display:block;font-size:12px;color:#857681;margin:10px 0 5px}
+input,textarea,select{width:100%;border:1px solid var(--line);background:#fffafd;border-radius:11px;padding:11px;color:var(--ink);outline:none}
+textarea{min-height:76px;resize:vertical}input:focus,textarea:focus,select:focus{border-color:#d9a6c1}
+.row{display:flex;gap:8px;align-items:center}.row>*{min-width:0}.row input{flex:1}
+.btn{background:var(--pink);color:white;padding:10px 14px;border-radius:11px;font-size:13px;font-weight:650}.btn.secondary{background:#f7eaf1;color:#a56889}.btn.ghost{background:#fff;color:#a56889;border:1px solid var(--line)}.btn.danger{background:#fff0f2;color:#ba6473}
+.list{display:flex;flex-direction:column;gap:8px}.item{display:flex;align-items:flex-start;gap:9px;padding:10px;background:#fffbfd;border:1px solid #f5edf1;border-radius:12px}.item input[type=checkbox]{width:18px;height:18px;accent-color:#c77fa4;margin:1px 0 0}.item .txt{flex:1;line-height:1.45}.item.done .txt{text-decoration:line-through;color:#b5aab1}.item small{display:block;color:var(--muted);font-size:11px;margin-top:3px}.iconbtn{background:transparent;color:#b29ba9;padding:2px 5px;font-size:18px}
+.tabs{position:fixed;z-index:5;bottom:0;left:0;right:0;background:#fffdfef2;backdrop-filter:blur(14px);border-top:1px solid var(--line);padding:8px 8px calc(8px + env(safe-area-inset-bottom));display:flex;justify-content:center}
+.tabinner{max-width:760px;width:100%;display:grid;grid-template-columns:repeat(5,1fr);gap:3px}
+.tab{background:transparent;color:#9a8993;font-size:10px;padding:6px 2px;border-radius:12px}.tab span{display:block;font-size:19px;margin-bottom:3px}.tab.active{background:#faedf4;color:#b66f96;font-weight:700}
+.view{display:none}.view.active{display:block}
+.module-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}.module{border:1px solid var(--line);border-radius:15px;padding:14px;background:#fff;min-height:108px;text-align:left;color:var(--ink)}.module strong{display:block;margin:7px 0 4px}.module small{color:var(--muted);font-size:11px}
+.progress{height:7px;border-radius:99px;background:#f3eaf0;overflow:hidden;margin-top:8px}.progress i{display:block;height:100%;background:#d796b8;border-radius:99px}
+.money{font-size:26px;font-weight:800;color:#b66f96}.notice{background:#fff8ed;color:#92774d;padding:10px 12px;border-radius:11px;font-size:12px;line-height:1.5}
+.footer-note{text-align:center;color:#b2a4ac;font-size:10px;padding:16px 0}
+hr{border:0;border-top:1px solid var(--line);margin:14px 0}
+@media(min-width:600px){.module-grid{grid-template-columns:repeat(3,1fr)}}
+</style>
+</head>
+<body>
+<div class="app">
+<header><div><div class="brand">♡ MY LIFE OS</div><div class="sub">PERSONAL OPERATING SYSTEM</div></div><div class="date" id="todayLabel"></div></header>
+<div class="hero"><h1 id="greeting">慢慢来，今天也可以好好生活。</h1><p>有秩序，但不必完美。今天只需要照顾好下一步。</p><div class="mode-row"><button class="mode active" data-mode="正常模式">☀ 正常</button><button class="mode" data-mode="低能量模式">☁ 低能量</button><button class="mode" data-mode="应急模式">♡ 应急</button></div></div>
+
+<section class="view active" id="home">
+<div class="grid">
+ <div class="stat"><b id="taskStat">0/0</b><span>今日任务完成</span></div>
+ <div class="stat"><b id="habitStat">0/8</b><span>生活维护打卡</span></div>
+</div>
+<div class="panel"><div class="section-head"><h2>今日任务</h2><span class="pill" id="modeHint">最多 2—3 项</span></div>
+ <div class="row"><input id="taskInput" placeholder="添加一件今天要做的事"><button class="btn" id="addTask">添加</button></div>
+ <div class="list" id="taskList" style="margin-top:10px"></div>
+</div>
+<div class="panel"><div class="section-head"><h2>生活维护</h2><span class="small">做到多少算多少</span></div><div class="list" id="habitList"></div></div>
+<div class="panel"><h2>今天的状态</h2><label>此刻的心情</label><select id="mood"><option>很好</option><option selected>一般</option><option>疲惫</option><option>焦虑</option><option>低落</option></select><label>给自己留句话（可选）</label><textarea id="moodNote" placeholder="今天发生了什么？我现在需要什么？"></textarea><button class="btn secondary" id="saveMood" style="margin-top:9px">保存状态</button></div>
+</section>
+
+<section class="view" id="modules">
+<div class="panel"><h2>六大生活模块</h2><p class="small">每个模块都有简单流程。先使用，再慢慢调整。</p><div class="module-grid">
+<button class="module" data-open="routine"><span>🌷</span><strong>日常起居</strong><small>作息、洗漱、睡前收尾</small></button>
+<button class="module" data-open="work"><span>📚</span><strong>工作学习</strong><small>任务拆解、进度管理</small></button>
+<button class="module" data-open="health"><span>🍓</span><strong>饮食健康</strong><small>规律饮食、温和活动</small></button>
+<button class="module" data-open="emotion"><span>🫧</span><strong>情绪管理</strong><small>焦虑、拖延、低能量应对</small></button>
+<button class="module" data-open="finance"><span>💗</span><strong>财务管理</strong><small>预算、消费流水</small></button>
+<button class="module" data-open="joy"><span>🎀</span><strong>兴趣娱乐</strong><small>追星、手帐、自由时间</small></button>
+</div></div>
+<div id="moduleDetail"></div>
+</section>
+
+<section class="view" id="review">
+<div class="panel"><h2>每周轻复盘</h2><p class="small">不打分、不批评，只找一个可以调整的小地方。</p>
+<label>这周让我开心的事</label><textarea data-review="happy" placeholder="写一点点就好"></textarea>
+<label>这周最困扰我的事</label><textarea data-review="hard" placeholder="可以如实写下来"></textarea>
+<label>一直拖着没做的事</label><textarea data-review="pending" placeholder="下周再决定怎么安排"></textarea>
+<label>下周最想改善的一件事</label><textarea data-review="next" placeholder="只选一件就好"></textarea>
+<button class="btn" id="saveReview">保存本周复盘</button><span class="small" id="reviewSaved" style="margin-left:8px"></span></div>
+<div class="panel"><h2>本周提醒</h2><div class="notice">如果连续几天没按计划执行，不要加倍补任务。先把计划缩小，再重新开始。</div></div>
+</section>
+
+<section class="view" id="finance">
+<div class="panel"><h2>月度预算</h2><label>本月预算（元）</label><input id="monthlyBudget" type="number" min="0" step="1" value="1000"><div class="grid" style="margin-top:12px"><div class="stat"><b class="money" id="spent">¥0</b><span>本月已记录支出</span></div><div class="stat"><b class="money" id="remaining">¥1000</b><span>预算剩余</span></div></div><div class="progress"><i id="budgetBar" style="width:0%"></i></div></div>
+<div class="panel"><h2>记一笔消费</h2><label>消费内容</label><input id="expenseName" placeholder="例如：午餐、小卡、交通"><div class="row"><div style="flex:1"><label>金额（元）</label><input id="expenseAmount" type="number" min="0" step="0.01" placeholder="0.00"></div><div style="flex:1"><label>分类</label><select id="expenseCategory"><option>餐饮</option><option>水果零食</option><option>日用品</option><option>交通</option><option>兴趣娱乐</option><option>订阅通讯</option><option>其他</option></select></div></div><button class="btn" id="addExpense" style="margin-top:10px">保存消费</button></div>
+<div class="panel"><div class="section-head"><h2>本月流水</h2><span class="small">仅统计本月录入</span></div><div class="list" id="expenseList"></div></div>
+</section>
+
+<section class="view" id="settings">
+<div class="panel"><h2>数据与设置</h2><p class="small">数据自动保存在当前浏览器设备中。建议定期导出备份。</p><button class="btn" id="exportData">导出数据备份</button> <label class="btn ghost" for="importFile" style="display:inline-block">导入备份</label><input id="importFile" type="file" accept="application/json" style="display:none"><hr><button class="btn ghost" id="resetToday">重置今天的打卡和任务</button><button class="btn danger" id="clearAll" style="margin-left:6px">清空全部数据</button></div>
+<div class="panel"><h2>使用说明</h2><p class="small" style="line-height:1.8">① 添加任务后会自动保存。<br>② 每日打卡按日期分别记录。<br>③ 消费流水和复盘会持续保存。<br>④ 数据只存在当前浏览器的本机存储，不会自动同步到其他设备。<br>⑤ 更换手机、清理网站数据或浏览器后可能丢失，请定期导出备份。</p></div>
+</section>
+<div class="footer-note">made for a softer, steadier life · v1.0</div>
+</div>
+
+<nav class="tabs"><div class="tabinner">
+<button class="tab active" data-tab="home"><span>⌂</span>首页</button>
+<button class="tab" data-tab="modules"><span>✿</span>生活SOP</button>
+<button class="tab" data-tab="review"><span>♡</span>每周复盘</button>
+<button class="tab" data-tab="finance"><span>￥</span>记账</button>
+<button class="tab" data-tab="settings"><span>⚙</span>设置</button>
+</div></nav>
+<script>
+const KEY='my-life-os-v1';
+const today=()=>new Date().toLocaleDateString('en-CA');
+const month=()=>today().slice(0,7);
+const defaultState=()=>({mode:'正常模式',days:{},budget:1000,expenses:[],reviews:{}});
+let state=load();
+function load(){try{return {...defaultState(),...JSON.parse(localStorage.getItem(KEY)||'{}')}}catch(e){return defaultState()}}
+function save(){localStorage.setItem(KEY,JSON.stringify(state));render()}
+function dayData(){return state.days[today()]||(state.days[today()]={tasks:[],habits:[],mood:'一般',note:''})}
+const habits=['起床、洗漱、换衣服','正常吃早餐','正常吃午餐','正常吃晚餐','记得补充饮水','适当活动或外出','完成个人卫生维护','睡前收尾，不熬夜补偿任务'];
+const $=id=>document.getElementById(id);
+function esc(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function render(){
+ const d=dayData(); $('todayLabel').textContent=new Date().toLocaleDateString('zh-CN',{month:'long',day:'numeric',weekday:'long'});
+ document.querySelectorAll('.mode').forEach(b=>b.classList.toggle('active',b.dataset.mode===state.mode));
+ $('modeHint').textContent=state.mode==='正常模式'?'最多 2—3 项':state.mode==='低能量模式'?'今天只选 1 项':'只做基本照顾';
+ $('taskList').innerHTML=d.tasks.length?d.tasks.map((t,i)=>`<div class="item ${t.done?'done':''}"><input type="checkbox" ${t.done?'checked':''} data-task="${i}"><div class="txt">${esc(t.text)}</div><button class="iconbtn" data-delete-task="${i}">×</button></div>`).join(''):'<p class="small">今天还没有任务。可以先添加一件小事。</p>';
+ $('habitList').innerHTML=habits.map((h,i)=>`<div class="item ${d.habits.includes(i)?'done':''}"><input type="checkbox" data-habit="${i}" ${d.habits.includes(i)?'checked':''}><div class="txt">${h}</div></div>`).join('');
+ $('taskStat').textContent=`${d.tasks.filter(t=>t.done).length}/${d.tasks.length}`;$('habitStat').textContent=`${d.habits.length}/8`;
+ $('mood').value=d.mood||'一般';$('moodNote').value=d.note||'';
+ $('monthlyBudget').value=state.budget;
+ const expenses=state.expenses.filter(x=>x.date.startsWith(month()));const spent=expenses.reduce((a,x)=>a+x.amount,0);const rem=Number(state.budget)-spent;
+ $('spent').textContent='¥'+spent.toFixed(2);$('remaining').textContent='¥'+rem.toFixed(2);$('remaining').style.color=rem<0?'#bd6473':'#b66f96';$('budgetBar').style.width=Math.min(100,state.budget?spent/state.budget*100:0)+'%';
+ $('expenseList').innerHTML=expenses.length?expenses.slice().reverse().map(x=>`<div class="item"><div class="txt">${esc(x.name)}<small>${esc(x.date)} · ${esc(x.category)}</small></div><b>¥${x.amount.toFixed(2)}</b><button class="iconbtn" data-expense="${x.id}">×</button></div>`).join(''):'<p class="small">还没有消费记录。</p>';
+ document.querySelectorAll('[data-review]').forEach(el=>el.value=(state.reviews[weekKey()]||{})[el.dataset.review]||'');
+}
+function weekKey(){let d=new Date();let first=new Date(d.getFullYear(),0,1);return d.getFullYear()+'-W'+Math.ceil((((d-first)/86400000)+first.getDay()+1)/7)}
+document.querySelectorAll('.tab').forEach(b=>b.onclick=()=>{document.querySelectorAll('.tab,.view').forEach(x=>x.classList.remove('active'));b.classList.add('active');$(b.dataset.tab).classList.add('active')});
+document.querySelectorAll('.mode').forEach(b=>b.onclick=()=>{state.mode=b.dataset.mode;save()});
+$('addTask').onclick=()=>{let v=$('taskInput').value.trim();if(!v)return;dayData().tasks.push({text:v,done:false});$('taskInput').value='';save()};
+$('taskInput').addEventListener('keydown',e=>{if(e.key==='Enter')$('addTask').click()});
+document.addEventListener('change',e=>{
+ if(e.target.dataset.task!==undefined){dayData().tasks[+e.target.dataset.task].done=e.target.checked;save()}
+ if(e.target.dataset.habit!==undefined){let i=+e.target.dataset.habit,a=dayData().habits;a.includes(i)?dayData().habits=a.filter(x=>x!==i):a.push(i);save()}
+});
+document.addEventListener('click',e=>{
+ if(e.target.dataset.deleteTask!==undefined){dayData().tasks.splice(+e.target.dataset.deleteTask,1);save()}
+ if(e.target.dataset.expense){state.expenses=state.expenses.filter(x=>x.id!==e.target.dataset.expense);save()}
+});
+$('saveMood').onclick=()=>{dayData().mood=$('mood').value;dayData().note=$('moodNote').value;save();$('saveMood').textContent='已保存 ✓';setTimeout(()=>$('saveMood').textContent='保存状态',1300)};
+$('monthlyBudget').onchange=()=>{state.budget=Math.max(0,Number($('monthlyBudget').value)||0);save()};
+$('addExpense').onclick=()=>{let name=$('expenseName').value.trim(),amount=Number($('expenseAmount').value);if(!name||!Number.isFinite(amount)||amount<=0){alert('请填写消费内容和大于0的金额');return}state.expenses.push({id:String(Date.now()),name,amount,category:$('expenseCategory').value,date:today()});$('expenseName').value='';$('expenseAmount').value='';save()};
+$('saveReview').onclick=()=>{state.reviews[weekKey()]={};document.querySelectorAll('[data-review]').forEach(el=>state.reviews[weekKey()][el.dataset.review]=el.value);save();$('reviewSaved').textContent='已保存 ✓'};
+$('exportData').onclick=()=>{let blob=new Blob([JSON.stringify(state,null,2)],{type:'application/json'}),a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='my-life-os-backup-'+today()+'.json';a.click();URL.revokeObjectURL(a.href)};
+$('importFile').onchange=async e=>{let f=e.target.files[0];if(!f)return;try{let obj=JSON.parse(await f.text());if(!obj.days||!Array.isArray(obj.expenses))throw Error();state={...defaultState(),...obj};save();alert('备份导入成功')}catch(err){alert('文件格式不正确，无法导入')}e.target.value=''};
+$('resetToday').onclick=()=>{if(confirm('只重置今天的任务、打卡和心情记录？')){delete state.days[today()];save()}};
+$('clearAll').onclick=()=>{if(confirm('确定清空本机全部 Life OS 数据？此操作不可撤销，请先导出备份。')){state=defaultState();save()}};
+const modules={
+routine:['日常起居 SOP',['起床：拉开窗帘 → 上厕所 → 洗漱 → 换衣服 → 早餐 → 查看今日任务','白天：按自己的节奏吃饭，给工作和休息留出空间','睡前：记录未完成事项 → 安排下一步 → 洗漱 → 上床','异常处理：起晚了就删减非必要步骤，不用惩罚性熬夜']],
+work:['工作学习 SOP',['收集任务：先记下来，不急着立刻做','判断优先级：先看截止时间，再看重要程度','拆解任务：把大任务拆成一个30—60分钟能完成的小步骤','执行并记录：完成后写下进度和下一步','异常处理：卡住时只做5分钟，或明确标记需要帮助的地方']],
+health:['饮食健康 SOP',['三餐尽量规律：主食、蛋白质和蔬菜搭配','饿了可以加餐，不用把零食当成违规','喝水分散在一天中，不必强迫灌水','活动选择舒服且能坚持的方式，不追求惩罚性运动','吃多了下一餐照常吃，不通过挨饿补偿']],
+emotion:['情绪管理 SOP',['暂停：先停下当前任务，做几次缓慢呼吸','识别：我是在害怕、担心被否定，还是单纯累了？','区分事实和评价：发生了什么，不等于我是什么样的人','缩小行动：选一个5分钟能开始的小步骤','重新选择：继续、换任务或休息都可以']],
+finance:['财务管理 SOP',['购买前：判断是需要、喜欢，还是情绪性消费','查看对应预算，不透支生活必需支出','非必需品先放入愿望清单，设置冷静期','购买后及时记录金额、类别和用途','每周看一次余额，不因一次消费责备自己']],
+joy:['兴趣娱乐 SOP',['每天允许自己有不带任务目标的自由时间','追星、看小说、手帐都可以是生活本身','喜欢的商品先放愿望清单，不需要立刻购买','每周安排一段真正放松的时间','娱乐不必等所有任务完成才有资格开始']]
+};
+document.querySelectorAll('[data-open]').forEach(b=>b.onclick=()=>{let [title,steps]=modules[b.dataset.open];$('moduleDetail').innerHTML=`<div class="panel"><h2>${title}</h2><div class="list">${steps.map((s,i)=>`<div class="item"><div class="pill">${i+1}</div><div class="txt">${esc(s)}</div></div>`).join('')}</div></div>`;});
+render();
+if('serviceWorker' in navigator && location.protocol.startsWith('http'))navigator.serviceWorker.register('./sw.js').catch(()=>{});
+</script>
+</body></html>
